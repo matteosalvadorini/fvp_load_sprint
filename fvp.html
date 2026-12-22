@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1d26" />
+    <title>Sprint Timer – Profilo forza-velocità</title>
+  </head>
+  <body>
+    <header>
+      <h1>Profilo forza-velocità-potenza <span>metodo semplice di Samozino et al. 2016</span></h1>
+      <p><a href="./">← Test fotocamera</a></p>
+    </header>
+    <main>
+      <div id="source" class="status info"></div>
+
+      <section class="form">
+        <label>Distanze dei cancelli (m)<input id="dist" inputmode="decimal" /></label>
+        <label>Tempi dalla partenza (s)<input id="times" inputmode="decimal" /></label>
+        <label>Massa (kg)<input id="mass" inputmode="decimal" /></label>
+        <label>Statura (m)<input id="height" inputmode="decimal" /></label>
+        <label>Temperatura (°C)<input id="temp" inputmode="decimal" value="20" /></label>
+        <label>Pressione
+          <span class="row"><input id="press" inputmode="decimal" value="760" />
+            <select id="press-unit"><option value="mmHg">mmHg</option><option value="hPa">hPa</option></select></span>
+        </label>
+        <label>Max speed a (m)<input id="target" inputmode="decimal" placeholder="ultimo cancello" /></label>
+        <div class="row">
+          <button id="calc" class="primary">Calcola</button>
+          <button id="example">Esempio del foglio</button>
+        </div>
+      </section>
+
+      <div id="error" class="status err" hidden></div>
+
+      <section id="out" hidden>
+        <h2>Tempi misurati</h2>
+        <div id="splits" class="scroll"></div>
+
+        <h2>Valori stimati dal modello</h2>
+        <p class="muted">Non sono misure dirette: derivano dall'adattamento del modello v(t) = Vmax·(1 − e<sup>−t/τ</sup>) ai tempi qui sopra.</p>
+        <div id="kpis" class="kpis"></div>
+        <div id="quality" class="status"></div>
+
+        <div class="charts">
+          <div id="ch-vt"></div>
+          <div id="ch-fv"></div>
+          <div id="ch-pv"></div>
+          <div id="ch-rf"></div>
+        </div>
+      </section>
+
+      <details>
+        <summary>Posizione dei paletti per il video (parallasse)</summary>
+        <section class="form">
+          <label>Camera – linea di corsa D (m)<input id="px-D" inputmode="decimal" value="6" /></label>
+          <label>Paletti – linea di corsa d (m)<input id="px-d" inputmode="decimal" value="0.57" /></label>
+          <label>Camera lungo il rettilineo (m)<input id="px-cam" inputmode="decimal" value="15" /></label>
+          <label>Distanze volute (m)<input id="px-x" inputmode="decimal" value="0, 2.5, 5, 7.5, 10, 15, 20, 25, 30" /></label>
+          <button id="px-calc">Calcola posizioni</button>
+        </section>
+        <div id="px-out" class="scroll"></div>
+      </details>
+
+      <details>
+        <summary>Profilo da curva velocità-tempo (radar o laser)</summary>
+        <p class="muted">Incolla una riga per campione: tempo (s) e velocità (m/s), separati da spazio, tab o punto e virgola. Usa massa, statura, temperatura e pressione inserite sopra.</p>
+        <textarea id="radar" rows="6" placeholder="0.00;0.12&#10;0.02;0.25&#10;…"></textarea>
+        <label class="inline"><input type="checkbox" id="radar-kmh" /> velocità in km/h</label>
+        <button id="radar-calc">Calcola da radar</button>
+        <div id="radar-out"></div>
+      </details>
+    </main>
+    <script type="module" src="/src/fvp/page.ts"></script>
+  </body>
+</html>

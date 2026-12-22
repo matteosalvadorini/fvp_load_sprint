@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1d26" />
+    <title>Sprint Timer – Test fotocamera</title>
+  </head>
+  <body>
+    <header>
+      <h1>Sprint Timer <span>Fase 1 · test fotocamera</span></h1>
+      <p><a href="./fvp.html">Profilo forza-velocità →</a></p>
+    </header>
+
+    <main>
+      <section class="preview">
+        <video id="video" playsinline muted autoplay></video>
+        <div id="live" class="live">fotocamera spenta</div>
+      </section>
+
+      <div id="status" class="status info">Tieni l'iPhone in orizzontale e premi "Attiva fotocamera".</div>
+
+      <section class="controls">
+        <button id="btn-start" class="primary">Attiva fotocamera</button>
+        <button id="btn-all" class="primary">Test completo (circa 2 min)</button>
+        <button id="btn-copy" class="accent">Copia risultati</button>
+      </section>
+
+      <details>
+        <summary>Test singoli</summary>
+        <div class="controls">
+          <label>Obiettivo <select id="cam"></select></label>
+          <label>Risoluzione
+            <select id="res">
+              <option value="1280x720">1280x720</option>
+              <option value="1920x1080">1920x1080</option>
+            </select>
+          </label>
+          <label>fps
+            <select id="fps">
+              <option>30</option>
+              <option selected>60</option>
+              <option>120</option>
+            </select>
+          </label>
+          <button id="btn-preview">Anteprima</button>
+          <button id="btn-camtest">Test fotocamera 10 s</button>
+          <button id="btn-pose">Test Pose (GPU e CPU)</button>
+        </div>
+      </details>
+
+      <h2>Test fotocamera</h2>
+      <div id="cam-results" class="scroll"></div>
+
+      <h2>Test Pose Landmarker</h2>
+      <div id="pose-results" class="scroll"></div>
+
+      <h2>Campo inquadrato</h2>
+      <p class="muted">Un fotogramma per ogni obiettivo e risoluzione, per confrontare quanto si vede.</p>
+      <div id="thumbs" class="thumbs"></div>
+
+      <h2>Fotocamere trovate</h2>
+      <div id="cams" class="scroll"></div>
+
+      <h2>Note (vengono copiate con i risultati)</h2>
+      <textarea id="notes" rows="3" placeholder="Es.: in pista, a 14 m dalla corsia, con 0.5x vedo da -3 m a 33 m; con 1x da 6 m a 24 m."></textarea>
+      <textarea id="copy-fallback" rows="8" hidden></textarea>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
